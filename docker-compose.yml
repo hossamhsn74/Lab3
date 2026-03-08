@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  hadoop:
+    build: .
+    container_name: mapreduce-lab3
+    volumes:
+      - .:/workspace
+      - /tmp/hadoop-data:/tmp/hadoop-namenode
+      - /tmp/hadoop-data:/tmp/hadoop-datanode
+    ports:
+      - "18088:8088"   # YARN ResourceManager (host port 18088)
+      - "19000:9000"   # HDFS NameNode (host port 19000)
+      - "15070:50070"  # HDFS NameNode Web UI (host port 15070)
+      - "15075:50075"  # HDFS DataNode Web UI (host port 15075)
+      - "15090:50090"  # HDFS Secondary NameNode (host port 15090)
+      - "19888:19888"  # Job History (host port 19888)
+      - "2222:22"      # SSH (host port 2222)
+    environment:
+      - JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_COMMON_HOME=/opt/hadoop
+      - HADOOP_HDFS_HOME=/opt/hadoop
+      - HADOOP_MAPRED_HOME=/opt/hadoop
+      - HADOOP_YARN_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HDFS_NAMENODE_USER=root
+      - HDFS_DATANODE_USER=root
+      - HDFS_SECONDARYNAMENODE_USER=root
+      - YARN_RESOURCEMANAGER_USER=root
+      - YARN_NODEMANAGER_USER=root
+    stdin_open: true
+    tty: true
+    networks:
+      - hadoop-network
+
+networks:
+  hadoop-network:
+    driver: bridge

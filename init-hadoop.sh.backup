@@ -1,0 +1,44 @@
+#!/bin/bash
+
+echo "==============================="
+echo "HADOOP SETUP AND INITIALIZATION"
+echo "==============================="
+
+# Copy configuration files
+echo "Copying Hadoop configuration files..."
+cp /workspace/core-site.xml $HADOOP_HOME/etc/hadoop/
+cp /workspace/hdfs-site.xml $HADOOP_HOME/etc/hadoop/
+cp /workspace/mapred-site.xml $HADOOP_HOME/etc/hadoop/
+cp /workspace/yarn-site.xml $HADOOP_HOME/etc/hadoop/
+
+# Format NameNode
+echo "Formatting NameNode..."
+$HADOOP_HOME/bin/hdfs namenode -format -force
+
+# Start SSH daemon
+echo "Starting SSH daemon..."
+service ssh start
+
+# Start Hadoop daemons
+echo "Starting HDFS..."
+$HADOOP_HOME/sbin/start-dfs.sh
+
+echo "Starting YARN..."
+$HADOOP_HOME/sbin/start-yarn.sh
+
+# Wait for services to start
+sleep 5
+
+echo "==============================="
+echo "HADOOP INITIALIZATION COMPLETE"
+echo "==============================="
+echo ""
+echo "Hadoop services are running:"
+jps
+
+echo ""
+echo "HDFS and YARN web interfaces:"
+echo "HDFS NameNode: http://localhost:50070"
+echo "YARN ResourceManager: http://localhost:8088"
+echo ""
+echo "Ready for MapReduce Lab 3!"
